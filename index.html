@@ -87,8 +87,19 @@
   </div>
 
   <script>
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwAuO66QqeknND84zZI9IvyLBXP-WicziCReIZe-etnKqBTZxhh8KfvNDlVY-6Ksd8Uow/exec";
+
+    // Inside your form submit handler, after collecting model, owner, km, price, area, phone:
+    fetch(SHEET_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model, owner, km, price, area, phone })
+    }).catch(err => console.error("Sheet log error:", err));
+
+
     // REPLACE WITH YOUR 10-DIGIT NUMBER (keep 91 prefix)
-    const MY_WHATSAPP_NUMBER = "91XXXXXXXXXX";
+    const MY_WHATSAPP_NUMBER = "918095569626";
 
     document.getElementById("carForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -109,7 +120,7 @@
         `• My Phone: ${phone}\n\n` +
         `Attaching photos below:`;
 
-      const url = `https://wa.me/8095569626?text=${encodeURIComponent(msg)}`;
+      const url = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank");
     });
   </script>
