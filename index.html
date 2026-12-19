@@ -91,18 +91,18 @@
 
     // Inside your form submit handler, after collecting model, owner, km, price, area, phone:
     const formData = new URLSearchParams();
-    formData.append("model", model);
-    formData.append("owner", owner);
-    formData.append("km", km);
-    formData.append("price", price);
-    formData.append("area", area);
-    formData.append("phone", phone);
+    formData.append("model", document.getElementById("model").value.trim());
+    formData.append("owner", document.getElementById("owner").value);
+    formData.append("km", document.getElementById("km").value.trim());
+    formData.append("price", document.getElementById("price").value.trim());
+    formData.append("area", document.getElementById("area").value.trim());
+    formData.append("phone", document.getElementById("phone").value.trim());
 
     fetch(SHEET_WEBHOOK_URL, {
       method: "POST",
       mode: "no-cors",
       body: formData
-    }).catch(err => console.error("Sheet log error:", err));
+    });
 
 
 
