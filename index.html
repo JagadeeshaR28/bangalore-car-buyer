@@ -90,12 +90,20 @@
     const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwAuO66QqeknND84zZI9IvyLBXP-WicziCReIZe-etnKqBTZxhh8KfvNDlVY-6Ksd8Uow/exec";
 
     // Inside your form submit handler, after collecting model, owner, km, price, area, phone:
+    const formData = new URLSearchParams();
+    formData.append("model", model);
+    formData.append("owner", owner);
+    formData.append("km", km);
+    formData.append("price", price);
+    formData.append("area", area);
+    formData.append("phone", phone);
+
     fetch(SHEET_WEBHOOK_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ model, owner, km, price, area, phone })
+      method: "POST",
+      mode: "no-cors",
+      body: formData
     }).catch(err => console.error("Sheet log error:", err));
+
 
 
 
