@@ -91,11 +91,12 @@
 
     // Inside your form submit handler, after collecting model, owner, km, price, area, phone:
     fetch(SHEET_WEBHOOK_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model, owner, km, price, area, phone })
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ model, owner, km, price, area, phone })
     }).catch(err => console.error("Sheet log error:", err));
+
 
 
     // REPLACE WITH YOUR 10-DIGIT NUMBER (keep 91 prefix)
