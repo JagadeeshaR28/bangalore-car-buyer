@@ -28,46 +28,47 @@
       <div class="bg-white p-2.5 rounded-lg shadow-sm border border-slate-100">📄 Safe RC Transfer</div>
     </div>
 
-    <!-- Lead Form Card -->
+    <!-- Lead Form -->
     <form id="carForm" class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 space-y-4">
       <div>
-        <label class="block text-sm font-semibold text-slate-700 mb-1">Car Model & Year *</label>
-        <input id="model" type="text" required placeholder="e.g., 2012 Maruti Alto K10 VXi"
+        <label for="carModel" class="block text-sm font-semibold text-slate-700 mb-1">Car Model & Year *</label>
+        <input id="carModel" type="text" required placeholder="e.g., 2012 Maruti Alto K10 VXi"
           class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Ownership *</label>
-          <select id="owner" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
-            <option>1st Owner</option>
-            <option>2nd Owner</option>
-            <option>3rd+ Owner</option>
+          <label for="carOwner" class="block text-sm font-semibold text-slate-700 mb-1">Ownership *</label>
+          <select id="carOwner"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+            <option value="1st Owner">1st Owner</option>
+            <option value="2nd Owner">2nd Owner</option>
+            <option value="3rd+ Owner">3rd+ Owner</option>
           </select>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">KM Driven *</label>
-          <input id="km" type="number" required placeholder="e.g., 65000"
+          <label for="carKm" class="block text-sm font-semibold text-slate-700 mb-1">KM Driven *</label>
+          <input id="carKm" type="number" required placeholder="e.g., 65000"
             class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
         </div>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Expected Price (₹) *</label>
-          <input id="price" type="number" required placeholder="e.g., 140000"
+          <label for="carPrice" class="block text-sm font-semibold text-slate-700 mb-1">Expected Price (₹) *</label>
+          <input id="carPrice" type="number" required placeholder="e.g., 140000"
             class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Bangalore Area *</label>
-          <input id="area" type="text" required placeholder="e.g., Malleshwaram"
+          <label for="carArea" class="block text-sm font-semibold text-slate-700 mb-1">Bangalore Area *</label>
+          <input id="carArea" type="text" required placeholder="e.g., Malleshwaram"
             class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
         </div>
       </div>
 
       <div>
-        <label class="block text-sm font-semibold text-slate-700 mb-1">Your Phone / WhatsApp Number *</label>
-        <input id="phone" type="tel" required placeholder="10-digit mobile number"
+        <label for="carPhone" class="block text-sm font-semibold text-slate-700 mb-1">Your Phone / WhatsApp Number *</label>
+        <input id="carPhone" type="tel" required placeholder="10-digit mobile number"
           class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
       </div>
 
@@ -75,7 +76,7 @@
         <strong>📸 Next Step (Photos):</strong> After tapping the button below, WhatsApp will open with your details pre-filled. Just attach <strong>3–4 photos</strong> (Front, Back, Interior, Odometer) and hit Send!
       </div>
 
-      <button type="submit"
+      <button id="submitBtn" type="submit"
         class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-lg transition shadow-sm text-sm">
         Send Details on WhatsApp & Get Quote →
       </button>
@@ -87,50 +88,62 @@
   </div>
 
   <script>
-    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwAuO66QqeknND84zZI9IvyLBXP-WicziCReIZe-etnKqBTZxhh8KfvNDlVY-6Ksd8Uow/exec";
-
-    // Inside your form submit handler, after collecting model, owner, km, price, area, phone:
-    const formData = new URLSearchParams();
-    formData.append("model", document.getElementById("model").value.trim());
-    formData.append("owner", document.getElementById("owner").value);
-    formData.append("km", document.getElementById("km").value.trim());
-    formData.append("price", document.getElementById("price").value.trim());
-    formData.append("area", document.getElementById("area").value.trim());
-    formData.append("phone", document.getElementById("phone").value.trim());
-
-    fetch(SHEET_WEBHOOK_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formData
-    });
-
-
-
-
-    // REPLACE WITH YOUR 10-DIGIT NUMBER (keep 91 prefix)
+    // 1. Replace with your WhatsApp number (keep 91 prefix, no spaces or +)
     const MY_WHATSAPP_NUMBER = "918095569626";
 
-    document.getElementById("carForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const model = document.getElementById("model").value.trim();
-      const owner = document.getElementById("owner").value;
-      const km = document.getElementById("km").value.trim();
-      const price = document.getElementById("price").value.trim();
-      const area = document.getElementById("area").value.trim();
-      const phone = document.getElementById("phone").value.trim();
+    // 2. Replace with your deployed Google Apps Script Web App URL
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwAuO66QqeknND84zZI9IvyLBXP-WicziCReIZe-etnKqBTZxhh8KfvNDlVY-6Ksd8Uow/exec";
 
+    document.getElementById("carForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving & opening WhatsApp...";
+
+      // Read text .value directly from each input
+      const modelVal = document.getElementById("carModel").value.trim();
+      const ownerVal = document.getElementById("carOwner").value;
+      const kmVal = document.getElementById("carKm").value.trim();
+      const priceVal = document.getElementById("carPrice").value.trim();
+      const areaVal = document.getElementById("carArea").value.trim();
+      const phoneVal = document.getElementById("carPhone").value.trim();
+
+      // Send as standard form data (URLSearchParams) -> populates e.parameter in Apps Script
+      const formData = new URLSearchParams();
+      formData.append("model", modelVal);
+      formData.append("owner", ownerVal);
+      formData.append("km", kmVal);
+      formData.append("price", priceVal);
+      formData.append("area", areaVal);
+      formData.append("phone", phoneVal);
+
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        });
+      } catch (err) {
+        console.error("Sheet save error:", err);
+      }
+
+      // Build WhatsApp message
       const msg =
         `Hi, I want to sell my car directly:\n` +
-        `• Car: ${model}\n` +
-        `• Ownership: ${owner}\n` +
-        `• KM Driven: ${km} km\n` +
-        `• Expected Price: ₹${price}\n` +
-        `• Area: ${area}\n` +
-        `• My Phone: ${phone}\n\n` +
+        `• Car: ${modelVal}\n` +
+        `• Ownership: ${ownerVal}\n` +
+        `• KM Driven: ${kmVal} km\n` +
+        `• Expected Price: ₹${priceVal}\n` +
+        `• Area: ${areaVal}\n` +
+        `• My Phone: ${phoneVal}\n\n` +
         `Attaching photos below:`;
 
-      const url = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+      const waUrl = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+
+      btn.disabled = false;
+      btn.textContent = "Send Details on WhatsApp & Get Quote →";
     });
   </script>
 </body>
